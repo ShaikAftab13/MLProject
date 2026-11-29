@@ -160,6 +160,7 @@ env.bak/
 venv.bak/
 
 # Conda environments
+ml-project/
 conda-meta/
 
 # Spyder project settings
