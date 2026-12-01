@@ -8,4 +8,6 @@ xgboost
 dill
 flask
 gunicorn
+numpy
+pandas
 # -e .
