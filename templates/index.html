@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Math Score Prediction</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background: #ffffff;
+            color: #252525;
+            line-height: 1.7;
+        }
+
+        nav {
+            padding: 18px 10%;
+            border-bottom: 1px solid #e5e5e5;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        nav h2 {
+            font-size: 20px;
+            font-weight: 700;
+        }
+
+        nav span {
+            color: #777;
+            font-size: 13px;
+        }
+
+        .container {
+            max-width: 950px;
+            margin: auto;
+            padding: 65px 25px;
+        }
+
+        .tag {
+            color: #2563eb;
+            font-size: 13px;
+            font-weight: bold;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+        }
+
+        h1 {
+            font-size: 38px;
+            line-height: 1.3;
+            margin: 15px 0;
+            color: #171717;
+        }
+
+        .intro {
+            max-width: 750px;
+            color: #666;
+            font-size: 16px;
+            margin-bottom: 25px;
+        }
+
+        .btn {
+            display: inline-block;
+            background: #2563eb;
+            color: white;
+            text-decoration: none;
+            padding: 11px 22px;
+            border-radius: 5px;
+            font-size: 14px;
+            margin-top: 10px;
+        }
+
+        .btn:hover {
+            background: #1d4ed8;
+        }
+
+        .divider {
+            border: none;
+            border-top: 1px solid #e5e5e5;
+            margin: 50px 0;
+        }
+
+        h2 {
+            font-size: 23px;
+            margin-bottom: 15px;
+        }
+
+        .section-text {
+            color: #666;
+            margin-bottom: 22px;
+        }
+
+        .info-box {
+            background: #f8f9fb;
+            padding: 20px;
+            border: 1px solid #e8e8e8;
+            border-radius: 6px;
+            margin-bottom: 20px;
+        }
+
+        .info-box h3 {
+            font-size: 16px;
+            margin-bottom: 8px;
+        }
+
+        .info-box p {
+            color: #666;
+            font-size: 14px;
+        }
+
+        .table-wrapper {
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 15px;
+            font-size: 14px;
+        }
+
+        th,
+        td {
+            padding: 13px 15px;
+            text-align: left;
+            border-bottom: 1px solid #e8e8e8;
+        }
+
+        th {
+            background: #f8f9fb;
+            font-weight: 600;
+        }
+
+        td {
+            color: #555;
+        }
+
+        .type {
+            color: #2563eb;
+            font-weight: 600;
+        }
+
+        .model {
+            background: #f8f9fb;
+            padding: 22px;
+            border-left: 3px solid #2563eb;
+            margin-top: 20px;
+        }
+
+        .model p {
+            color: #666;
+            font-size: 14px;
+        }
+
+        footer {
+            border-top: 1px solid #e5e5e5;
+            padding: 25px;
+            text-align: center;
+            color: #888;
+            font-size: 13px;
+        }
+
+        @media(max-width: 600px) {
+            h1 {
+                font-size: 29px;
+            }
+
+            .container {
+                padding-top: 40px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <nav>
+        <h2>Student Performance</h2>
+        <span>Machine Learning Project</span>
+    </nav>
+
+    <main class="container">
+
+        <!-- Introduction -->
+        <section>
+            <div class="tag">Regression Problem</div>
+
+            <h1>Student Mathematics Score Prediction</h1>
+
+            <p class="intro">
+                This project aims to predict a student's mathematics
+                examination score based on demographic information,
+                parental education, lunch type, test preparation status,
+                and performance in reading and writing.
+
+                A Machine Learning regression model is trained to
+                understand the relationship between these factors
+                and student mathematics performance.
+            </p>
+
+            <a href="{{ url_for('predict_datapoint') }}" class="btn">
+                Try Prediction →
+            </a>
+        </section>
+
+        <hr class="divider">
+
+        <!-- Dataset -->
+        <section>
+            <h2>About the Dataset</h2>
+
+            <p class="section-text">
+                The project uses the Students Performance in Exams
+                dataset. It contains student demographic details
+                and their scores in three subjects: mathematics,
+                reading, and writing.
+            </p>
+
+            <div class="info-box">
+                <h3>Dataset Features</h3>
+                <p>
+                    The dataset contains 8 columns, including
+                    5 categorical columns and 3 numerical columns.
+                    Mathematics score is selected as the target
+                    variable for prediction.
+                </p>
+            </div>
+        </section>
+
+        <hr class="divider">
+
+        <!-- Numerical Features -->
+        <section>
+            <h2>Numerical Features</h2>
+
+            <p class="section-text">
+                Numerical features represent measurable values
+                that can be used directly or after preprocessing
+                by the Machine Learning model.
+            </p>
+
+            <div class="table-wrapper">
+                <table>
+                    <tr>
+                        <th>Column</th>
+                        <th>Description</th>
+                        <th>Role</th>
+                    </tr>
+
+                    <tr>
+                        <td>math_score</td>
+                        <td>Student's mathematics examination score</td>
+                        <td>Target</td>
+                    </tr>
+
+                    <tr>
+                        <td>reading_score</td>
+                        <td>Student's reading examination score</td>
+                        <td>Feature</td>
+                    </tr>
+
+                    <tr>
+                        <td>writing_score</td>
+                        <td>Student's writing examination score</td>
+                        <td>Feature</td>
+                    </tr>
+                </table>
+            </div>
+        </section>
+
+        <hr class="divider">
+
+        <!-- Categorical Features -->
+        <section>
+            <h2>Categorical Features</h2>
+
+            <p class="section-text">
+                Categorical features represent groups or labels
+                rather than numerical measurements. These features
+                require appropriate encoding during preprocessing.
+            </p>
+
+            <div class="table-wrapper">
+                <table>
+                    <tr>
+                        <th>Column</th>
+                        <th>Description</th>
+                        <th>Example Values</th>
+                    </tr>
+
+                    <tr>
+                        <td>gender</td>
+                        <td>Student's gender</td>
+                        <td>male, female</td>
+                    </tr>
+
+                    <tr>
+                        <td>race_ethnicity</td>
+                        <td>Student's ethnic group</td>
+                        <td>Group A, B, C, D, E</td>
+                    </tr>
+
+                    <tr>
+                        <td>parental_level_of_education</td>
+                        <td>Parent's education level</td>
+                        <td>High School, Bachelor's, Master's</td>
+                    </tr>
+
+                    <tr>
+                        <td>lunch</td>
+                        <td>Type of lunch received</td>
+                        <td>Standard, Free/Reduced</td>
+                    </tr>
+
+                    <tr>
+                        <td>test_preparation_course</td>
+                        <td>Test preparation completion status</td>
+                        <td>Completed, None</td>
+                    </tr>
+                </table>
+            </div>
+        </section>
+
+        <hr class="divider">
+
+        <!-- Algorithm -->
+        <section>
+            <h2>Machine Learning Model</h2>
+
+            <div class="model">
+                <h3>Machine Learning Regression</h3>
+                <p>
+                    Machine Learning regression techniques are used
+                    to identify patterns and relationships between
+                    student information and academic performance.
+
+                    The trained model uses student demographic details,
+                    parental education, test preparation status, and
+                    reading and writing scores to predict mathematics
+                    examination scores.
+                </p>
+            </div>
+        </section>
+
+
+
+        <hr class="divider">
+
+        <!-- Workflow -->
+        <section>
+            <h2>Project Workflow</h2>
+
+            <div class="info-box">
+                <p>
+                    01. Data Collection and Exploration<br>
+                    02. Data Cleaning and Preprocessing<br>
+                    03. Feature Transformation<br>
+                    04. Model Training and Evaluation<br>
+                    05. Best Model Selection<br>
+                    06. Mathematics Score Prediction
+                </p>
+            </div>
+        </section>
+
+        <div style="text-align:center; margin-top:40px;">
+            <h2>Ready to Predict?</h2>
+            <p class="section-text">
+                Enter student details and estimate their mathematics score.
+            </p>
+
+            <a href="{{ url_for('predict_datapoint') }}" class="btn">
+                Start Prediction →
+            </a>
+        </div>
+
+    </main>
+
+    <footer>
+        Student Mathematics Score Prediction | Powered by Machine Learning
+    </footer>
+
+</body>
+
+</html>
